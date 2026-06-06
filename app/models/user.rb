@@ -1,7 +1,7 @@
 class User < ApplicationRecord
   before_validation :normalize_email
 
-  validates :name, :dob, :email, :phone_number, presence: true
+  validates :name, :dob, :email, :phone_number, :address, presence: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :email, uniqueness: { case_sensitive: false }
 
